@@ -1,0 +1,377 @@
+{
+  "info": {
+    "name": "SmartCity360 API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "complaintId",
+      "value": "1"
+    },
+    {
+      "key": "policyId",
+      "value": "1"
+    },
+    {
+      "key": "username",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "newUsername",
+      "value": ""
+    },
+    {
+      "key": "newUserPassword",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Get CSRF token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/csrf",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "csrf"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sign in",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "login"]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "{{username}}"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Current session",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/me",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "me"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List accounts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/users",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create operator",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/users",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{newUsername}}\",\n  \"password\": \"{{newUserPassword}}\",\n  \"role\": \"OPERATOR\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List complaints",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/complaints",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "complaints"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Submit complaint",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/complaints",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "complaints"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Streetlight outage\",\n  \"location\": \"Fort\",\n  \"severity\": \"HIGH\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  pm.collectionVariables.set('complaintId', pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Resolve complaint",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/complaints/{{complaintId}}/resolve",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "complaints", "{{complaintId}}", "resolve"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get zones",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/zones",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "zones"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Shut down simulated zone",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/zones/Fort/shutdown",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "zones", "Fort", "shutdown"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List lights",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/lights",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "lights"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List policies",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/policies",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "policies"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create policy",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/policies",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "policies"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Night noise threshold check\",\n  \"expression\": \"noise > 45 AND hour >= 22\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  pm.collectionVariables.set('policyId', pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Evaluate policy",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/policies/{{policyId}}/evaluate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "policies", "{{policyId}}", "evaluate"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"values\": {\n    \"noise\": 52,\n    \"hour\": 23\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transform meter stream",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/streams/transform",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "streams", "transform"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reading\": \"meter-01: 24.8 kWh\",\n  \"compress\": true,\n  \"encrypt\": true,\n  \"authenticate\": true,\n  \"credential\": \"demo-meter\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sign out",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/logout",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "logout"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if ([\"POST\", \"PUT\", \"PATCH\", \"DELETE\"].includes(pm.request.method)) {",
+          "  pm.sendRequest({ url: pm.variables.replaceIn(\"{{baseUrl}}/api/auth/csrf\"), method: \"GET\" }, (error, response) => {",
+          "    if (error || response.code !== 200) { throw new Error(\"Unable to obtain CSRF token\"); }",
+          "    const csrf = response.json();",
+          "    pm.request.headers.upsert({ key: csrf.headerName, value: csrf.token });",
+          "  });",
+          "}"
+        ]
+      }
+    }
+  ]
+}
