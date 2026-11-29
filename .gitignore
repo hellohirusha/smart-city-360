@@ -1,7 +1,6 @@
 
 ### Maven / Java ###
 target/
-!.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 .kotlin
@@ -9,6 +8,7 @@ target/
 *.jar
 *.war
 *.ear
+!.mvn/wrapper/maven-wrapper.jar
 hs_err_pid*
 replay_pid*
 
@@ -55,6 +55,7 @@ dist-ssr/
 .eslintcache
 .stylelintcache
 *.tsbuildinfo
+vite.config.*.timestamp-*.mjs
 
 ### Frontend Build / Testing ###
 coverage/
@@ -72,6 +73,9 @@ test-results/
 !.env.example
 !.env.sample
 !.env.template
+!.env.*.example
+!.env.*.sample
+!.env.*.template
 
 ### Logs ###
 logs/
@@ -103,8 +107,10 @@ temp/
 spring.log
 application-local.properties
 application-local.yml
+application-local.yaml
 application-dev.properties
 application-dev.yml
+application-dev.yaml
 
 ### Flyway ###
 # Keep database migration scripts tracked
@@ -112,7 +118,7 @@ application-dev.yml
 
 ### Postman ###
 # Keep exported collections and environments tracked
-# Ignore local Postman environment secrets if needed
+*.postman_environment.local.json
 
 ### Git / OS ###
 .DS_Store
